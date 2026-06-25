@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Artigos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>CRUD de Artigos</h1>
+
+    <form id="articleForm">
+        <input type="hidden" id="articleId">
+
+        <input type="text" id="name" placeholder="Nome" required>
+        <input type="text" id="link" placeholder="Link">
+        <input type="text" id="year" placeholder="Ano">
+        <select id="autor">
+            <option value="">Selecione um autor</option>
+        </select>
+
+        <button type="button" id="novoAutor">
+            + Novo Autor
+        </button>
+        <input type="text" id="base_article" placeholder="Base Article">
+        <input type="text" id="string" placeholder="String">
+        <input type="text" id="code" placeholder="Code">
+        <input type="text" id="publicacao" placeholder="Publicação">
+        <input type="text" id="type_publication" placeholder="Tipo Publicação">
+
+        <button type="submit">Salvar</button>
+        <textarea id="abstract" placeholder="Abstract (abre modal)"></textarea>
+        <textarea id="observation" placeholder="Observation (abre modal)"></textarea>
+
+        <select id="valid">
+            <option value="">Selecione validade</option>
+            <option value="valido">Válido</option>
+            <option value="parcialmente">Parcialmente válido</option>
+            <option value="nao_valido">Não válido</option>
+        </select>   
+        
+    </form>
+
+
+<div id="modal_simple" style="display:none; position:fixed; top:0; left:0; 
+width:100%; height:100%; background:rgba(0,0,0,0.5);">
+  <div style="background:#fff; margin:10% auto; padding:20px; width:50%;">
+    <h3>Conteúdo</h3>
+    <p id="modalText_simple"></p>
+
+    <button onclick="fecharModalsimple()">Fechar</button>
+  </div>
+</div>
+
+
+    <div id="modal" style="display:none; position:fixed; top:0; left:0; 
+width:100%; height:100%; background:rgba(0,0,0,0.5);">
+
+        <div style="background:#fff; margin:10% auto; padding:20px; width:50%;">
+
+            <h3 id="modalTitle"></h3>
+
+            <textarea id="modalText" style="width:100%; height:200px;"></textarea>
+
+            <br><br>
+
+            <button onclick="salvarModal()">Salvar</button>
+            <button onclick="fecharModal()">Cancelar</button>
+
+        </div>
+
+    </div>
+    <hr>
+
+    <table id="articlesTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Link</th>
+                <th>Year</th>
+                <th>Autor ID</th>
+                <th>Base Article</th>
+                <th>String</th>
+                <th>Code</th>
+                <th>Publicação</th>
+                <th>Type Publication</th>
+                <th>Abstract</th>
+                <th>Observation</th>
+                <th>Valid</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="articlesBody"></tbody>
+    </table>
+
+    <script src="index.js" defer></script>
+
+</body>
+
+</html>
